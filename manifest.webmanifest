@@ -1,0 +1,20 @@
+{
+  "name": "SPREAD · Hidden FX cost detector",
+  "short_name": "SPREAD",
+  "description": "Detecta cuánto te cobra de más tu banco en cada transferencia internacional. Live mid-market rates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

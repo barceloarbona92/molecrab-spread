@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="SPREAD — detector del spread escondido en transferencias internacionales. Descubre cuánto te cobra de más tu banco en 5 segundos." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SPREAD" />
+  <meta property="og:title" content="SPREAD — el coste real de tus transferencias" />
+  <meta property="og:description" content="Tu banco te cobra un 3% escondido. Lo calculo en 5 segundos." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>SPREAD · Hidden FX cost detector</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 17h16M10 3l-6 4 6 4M14 21l6-4-6-4"/>
+          </svg>
+        </span>
+        <div>
+          <h1>SPREAD</h1>
+          <p class="subtitle">Hidden FX cost detector</p>
+        </div>
+      </div>
+      <div id="rate-status" class="rate-status" title="Estado del rate en vivo">
+        <span class="rate-dot"></span>
+        <span id="rate-status-text">cargando…</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">Mid-market rate · live · frankfurter.app</div>
+      <h2>Tu banco te cobra un <span class="accent">3%</span> que no ves.</h2>
+      <p class="lead">
+        El "tipo de cambio" del banco ya incluye un markup escondido. Entre 1% y 5% por transferencia.
+        Multiplica por todas tus transferencias al año y <strong>pierdes entre 300 y 2.000 €</strong> sin saberlo.
+      </p>
+    </section>
+
+    <!-- ============ CALCULATOR ============ -->
+    <section class="calc">
+      <div class="row">
+        <div class="field flex">
+          <label for="amount">
+            <span class="label-main">Importe a enviar</span>
+          </label>
+          <div class="input-wrap big">
+            <input id="amount" type="number" inputmode="decimal" value="2000" min="1" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label for="from">
+            <span class="label-main">Desde</span>
+          </label>
+          <select id="from" class="select">
+            <!-- injected -->
+          </select>
+        </div>
+        <div class="field">
+          <label for="to">
+            <span class="label-main">Hasta</span>
+          </label>
+          <select id="to" class="select">
+            <!-- injected -->
+          </select>
+        </div>
+      </div>
+
+      <div class="midmarket">
+        <div class="mm-label">Mid-market rate (real)</div>
+        <div class="mm-value">
+          <span>1</span> <span id="mm-from">EUR</span>
+          <span class="mm-eq">=</span>
+          <span id="mm-rate">—</span> <span id="mm-to">USD</span>
+        </div>
+        <div class="mm-updated" id="mm-updated">—</div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS PER PROVIDER ============ -->
+    <section class="providers">
+      <div class="section-title">Lo que recibirías por proveedor</div>
+      <div id="providers-list" class="providers-list"></div>
+    </section>
+
+    <!-- ============ ANNUAL LOSS ============ -->
+    <section class="annual">
+      <div class="section-title">Simulación anual</div>
+      <div class="annual-wrap">
+        <div class="annual-field">
+          <label for="per-year">¿Cuántas transferencias al año?</label>
+          <div class="slider-wrap">
+            <input id="per-year" type="range" min="1" max="52" value="12" />
+            <output id="per-year-out">12</output>
+          </div>
+        </div>
+        <div class="annual-result">
+          <div class="ar-label">Lo que tiras a la basura cada año con el peor proveedor</div>
+          <div class="ar-value">− <span id="ar-amount">0</span> <span id="ar-currency">EUR</span></div>
+          <div class="ar-note" id="ar-note">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEAD / CTA ============ -->
+    <section class="lead-capture">
+      <h3>Te aviso cuando el spread baje por debajo de 0.5%</h3>
+      <p>1 email/mes con el mejor momento para enviar según tu corredor.</p>
+      <form id="lead-form" novalidate>
+        <input type="email" id="lead-email" placeholder="tu@email.com" autocomplete="email" required />
+        <button type="submit" class="primary">Avísame</button>
+      </form>
+      <p class="fineprint" id="lead-status">1 email/mes · 0 spam · darse de baja en 1 click.</p>
+    </section>
+
+    <section class="tools">
+      <div class="tools-title">Empieza a no perder dinero hoy</div>
+      <a class="big-cta" href="#" data-aff="wise" target="_blank" rel="sponsored nofollow noopener">
+        <div class="cta-left">
+          <div class="cta-name">Wise (recomendado)</div>
+          <div class="cta-desc">Mid-market + fee transparente. La opción con menor spread.</div>
+        </div>
+        <div class="cta-arrow">→</div>
+      </a>
+      <div class="tools-sub">Otros con spread razonable:</div>
+      <div class="tools-grid">
+        <a class="tool-card" href="#" data-aff="revolut" target="_blank" rel="sponsored nofollow noopener">
+          <div class="tool-name">Revolut</div>
+          <div class="tool-desc">0.4-1% spread, gratis hasta cierto volumen</div>
+        </a>
+        <a class="tool-card" href="#" data-aff="remitly" target="_blank" rel="sponsored nofollow noopener">
+          <div class="tool-name">Remitly</div>
+          <div class="tool-desc">Bueno para corredores específicos</div>
+        </a>
+      </div>
+      <p class="fineprint">Enlaces de afiliado · el precio para ti es el mismo.</p>
+    </section>
+
+    <div class="share-row">
+      <button id="share-btn" class="secondary">Compartir mi ahorro anual</button>
+      <button id="copy-btn" class="secondary">Copiar texto</button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
